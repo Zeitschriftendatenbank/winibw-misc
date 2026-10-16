@@ -23,7 +23,7 @@ if (!String.prototype.trim) {
 }
 
 var MISC = {};
-var Notify = Notify || {};
+var Notify;
 
 /**
  * Gets or sets the current record format
@@ -145,7 +145,7 @@ MISC.checkScreen = function (options, header, message) {
         var list = arr.join(', ');
         if (typeof header !== 'undefined') {
             message = message || 'Die Funktion kann nur aus ' + list + ' aufgerufen werden. Aktueller Screen: ' + strScreen + ' (' + (map[strScreen] || 'Unbekannte Maske') + ')';
-            Notify.popup(message, 'checkScreen', 'error');
+            Notify.popup(message, 'checkScreen', 'error-icon');
         }
         return false;
     }
@@ -320,3 +320,31 @@ MISC.getExpansionFromP3VTX = function (p3vtx) {
     return MISC.unescapeHtml(satz);
 }
 
+/**
+ * Opens another instance of the IBW client with the specified connection details.
+ * 
+ * @param {string} uri - The URI of the IBW instance to open.
+ * @param {string} user - The username for authentication.
+ * @param {string} password - The password for authentication.
+ */
+function openAnotherWinIBW(uri, user, password) {
+    var exePath = getSpecialPath("BinDir", "\\W4Client.exe");
+    var parameters = "-u " + uri + ", -n " + user + ", -p " + password;
+    application.shellExecute(exePath, "open", parameters);
+}
+
+// checkt ob schon ein User eingeloogt ist und wählt das System und die Datenbank
+var __startSelectionDone;
+
+if (typeof __startSelectionDone === 'undefined') {
+    __startSelectionDone = false;
+}
+
+if (!__startSelectionDone) {
+    __startSelectionDone = true;
+
+    if (activeWindow.getVariable('P3GUK')) {
+        activeWindow.command('\\sys ' + getProfileString('cms', 'sys', '1'), false);
+        activeWindow.command('\\bes ' + getProfileString('cms', 'bes', '1'), false);
+    }
+}
