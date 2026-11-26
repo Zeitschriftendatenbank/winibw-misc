@@ -15,6 +15,14 @@ if (!Array.prototype.unique) {
     };
 }
 
+// ES3-safe helper: push a value only if it is truthy; returns the array for chaining
+if (!Array.prototype.pushIf) {
+    Array.prototype.pushIf = function (val) {
+        if (val) this.push(val);
+        return this;
+    };
+}
+
 // ES3-safe helper: add String.prototype.trim if not present
 if (!String.prototype.trim) {
     String.prototype.trim = function () {
