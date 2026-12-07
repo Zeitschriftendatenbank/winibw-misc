@@ -356,3 +356,18 @@ if (!__startSelectionDone) {
         activeWindow.command('\\bes ' + getProfileString('cms', 'bes', '1'), false);
     }
 }
+
+var WinIBWPlugins = typeof WinIBWPlugins === 'undefined' ? [] : WinIBWPlugins;
+WinIBWPlugins.push({
+    id: 'misc',
+    requires: [{ id: 'notify' }],
+    isReady: function () {
+        return typeof MISC !== 'undefined' && MISC !== null &&
+            typeof MISC.checkScreen === 'function' &&
+            typeof MISC.format === 'function' &&
+            typeof MISC.getExpansionFromP3VTX === 'function' &&
+            typeof MISC.arrayDiff === 'function' &&
+            typeof Array.prototype.unique === 'function' &&
+            typeof String.prototype.trim === 'function';
+    }
+});
