@@ -13,3 +13,8 @@ Laden Sie die Zip-Datei herunter und entpacken Sie sie an einem Ort, an dem Sie 
 Beispiel: Das Script liegt unter `H:\WinIBW4-Scripte\misc\`, dann ergänzen Sie `file:///H:/WinIBW4-Scripte/misc/`
 
 Die Scripte müssen neu geladen werden.
+
+## Dependencies
+
+This plugin registers itself for the optional `dependencies` checker and
+requires the `notify` plugin.
